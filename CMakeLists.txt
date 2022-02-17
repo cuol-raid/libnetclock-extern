@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.19)
+project(libnetclock)
+
+set(CMAKE_CXX_STANDARD 17)
+find_package(Boost REQUIRED COMPONENTS system program_options)
+include_directories(${Boost_INCLUDE_DIRS})
+add_library(libnetclock SHARED netclock.cpp)
+target_link_libraries(libnetclock pthread Boost::system)
+add_executable(example example.cpp)
+target_link_libraries(example libnetclock)
