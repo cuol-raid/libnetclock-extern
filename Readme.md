@@ -98,7 +98,7 @@ target_link_libraries(your_target PRIVATE libnetclock::libnetclock)
 ```cpp
 #include <iostream>
 #include <chrono>
-#include "libnetclock/ntpclock.h"
+#include "libnetclock/netclock.h"
 
 int main() {
     
